@@ -37,9 +37,13 @@ npm config set strict-ssl true
 
 | Route | Purpose |
 |-------|---------|
-| `/` | Hero, 5 location cards, Eat/Play/Watch, 3 events |
-| `/locations` | All venues |
-| `/locations/kensington` | Sample detail page (template for other venues) |
+| `/` | Homepage + portfolio feature strip |
+| `/menu` | Interactive menu (filter + search) |
+| `/book` | Table reservation form |
+| `/locations` | All venues + Google Maps grid |
+| `/locations/kensington` | Venue detail + map |
+
+See **PORTFOLIO.md** for the full checklist when pitching or interviewing.
 
 ## Customize
 

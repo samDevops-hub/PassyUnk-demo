@@ -1,5 +1,6 @@
 import { Button } from "@/components/Button";
 import { Footer } from "@/components/Footer";
+import { MapEmbed } from "@/components/MapEmbed";
 import { getVenueBySlug, venueAccentStyles, venues } from "@/data/venues";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -67,14 +68,28 @@ export default async function VenueDetailPage({ params }: Props) {
               </li>
             ))}
           </ul>
+          <p className="mt-4 text-sm text-brand-cream/70">
+            {venue.address}, {venue.postcode}
+          </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button href={venue.bookUrl} external>
-              Book this location
-            </Button>
-            <Button href={venue.menuUrl} variant="secondary" external>
+            <Button href={`/book?location=${venue.slug}`}>Book this location</Button>
+            <Button href="/menu" variant="secondary">
               View menu
             </Button>
           </div>
+        </div>
+
+        <div className="mt-8">
+          <h2 className="mb-4 font-display text-2xl text-white">Find us</h2>
+          <MapEmbed mapQuery={venue.mapQuery} title={venue.area} />
+          <a
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue.mapQuery)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-block text-sm font-semibold text-brand-neon hover:underline"
+          >
+            Open in Google Maps →
+          </a>
         </div>
       </section>
       <Footer />

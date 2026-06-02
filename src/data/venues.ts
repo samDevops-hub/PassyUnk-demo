@@ -8,10 +8,19 @@ export type Venue = {
   badge?: string;
   summary: string;
   highlights: string[];
+  address: string;
+  postcode: string;
+  mapQuery: string;
   bookUrl: string;
   menuUrl: string;
   accent: VenueAccent;
 };
+
+/** Google Maps embed (no API key) — concept demo only */
+export function getMapEmbedUrl(mapQuery: string): string {
+  const q = encodeURIComponent(mapQuery);
+  return `https://maps.google.com/maps?q=${q}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+}
 
 export const venueAccentStyles: Record<
   VenueAccent,
@@ -49,8 +58,11 @@ export const venues: Venue[] = [
     summary:
       "Neon, sports memorabilia, cheesesteaks and bar games in one of London's busiest districts.",
     highlights: ["Live sports", "Bar games", "Cheesesteaks & wings"],
-    bookUrl: "https://passyunkavenue.com/",
-    menuUrl: "https://passyunkavenue.com/",
+    address: "Kensington Church Street",
+    postcode: "London W8",
+    mapQuery: "Passyunk Avenue Kensington Church Street London",
+    bookUrl: "/book",
+    menuUrl: "/menu",
     accent: "crimson",
   },
   {
@@ -61,8 +73,11 @@ export const venues: Venue[] = [
     summary:
       "Jay Rayner-approved cheesesteaks and a backstreet dive-bar atmosphere in the heart of Fitzrovia.",
     highlights: ["Philly-Italian menu", "Baseball on screen", "Neon dive-bar vibe"],
-    bookUrl: "https://passyunkavenue.com/",
-    menuUrl: "https://passyunkavenue.com/",
+    address: "124 Cleveland Street",
+    postcode: "London W1T 6QR",
+    mapQuery: "Passyunk Avenue 124 Cleveland Street London",
+    bookUrl: "/book",
+    menuUrl: "/menu",
     accent: "amber",
   },
   {
@@ -73,8 +88,11 @@ export const venues: Venue[] = [
     summary:
       "Massive venue under Waterloo — batting cages, giant sports screen, and full dive-bar energy.",
     highlights: ["Batting cages", "Projection sports", "Games room"],
-    bookUrl: "https://passyunkavenue.com/",
-    menuUrl: "https://passyunkavenue.com/",
+    address: "Leake Street Arches",
+    postcode: "London SE1",
+    mapQuery: "Passyunk Avenue Leake Street Arches Waterloo London",
+    bookUrl: "/book",
+    menuUrl: "/menu",
     accent: "violet",
   },
   {
@@ -85,8 +103,11 @@ export const venues: Venue[] = [
     summary:
       "Southwest London's go-to for American sports, terrace drinks, and Philly comfort food near Nine Elms.",
     highlights: ["Ambassador's Terrace", "Americana rock", "Embassy-adjacent"],
-    bookUrl: "https://passyunkavenue.com/",
-    menuUrl: "https://passyunkavenue.com/",
+    address: "Nine Elms, Battersea",
+    postcode: "London SW11",
+    mapQuery: "Passyunk Avenue Nine Elms Battersea London",
+    bookUrl: "/book",
+    menuUrl: "/menu",
     accent: "teal",
   },
   {
@@ -97,8 +118,11 @@ export const venues: Venue[] = [
     summary:
       "Self-serve beer wall, batting cages, shuffleboard, pool and more — next to the main Waterloo venue.",
     highlights: ["Self-serve beer", "Batting cages", "Shuffleboard & pool"],
-    bookUrl: "https://passyunkavenue.com/",
-    menuUrl: "https://passyunkavenue.com/",
+    address: "Leake Street Arches",
+    postcode: "London SE1",
+    mapQuery: "Passyunk Play Leake Street Waterloo London",
+    bookUrl: "/book",
+    menuUrl: "/menu",
     accent: "orange",
   },
 ];
@@ -126,7 +150,7 @@ export const pillars = [
     id: "eat",
     title: "Eat",
     description: "Cheesesteaks, wings, hoagies and the Citywide Special.",
-    href: "#locations",
+    href: "/menu",
     size: "large" as const,
     icon: "🥪",
   },

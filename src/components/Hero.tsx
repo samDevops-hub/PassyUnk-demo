@@ -26,14 +26,13 @@ export function Hero() {
             Cheesesteaks, cold brews, big-screen sports, and games — without
             scrolling through five essays to book a table.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Button href="/locations">Find your location</Button>
-            <Button
-              href="https://passyunkavenue.com/"
-              variant="secondary"
-              external
-            >
-              Book now
+            <Button href="/book" variant="secondary">
+              Book a table
+            </Button>
+            <Button href="/menu" variant="secondary" className="sm:ml-0">
+              View menu
             </Button>
           </div>
           <div className="mt-10 flex flex-wrap gap-2">

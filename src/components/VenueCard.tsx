@@ -59,22 +59,18 @@ export function VenueCard({ venue, variant = "scroll" }: VenueCardProps) {
           ))}
         </ul>
         <div className={`mt-auto grid gap-2 ${isList ? "sm:grid-cols-3 sm:max-w-md" : "grid-cols-3"}`}>
-          <a
+          <Link
             href={venue.bookUrl}
-            target="_blank"
-            rel="noopener noreferrer"
             className="flex min-h-[44px] items-center justify-center rounded-xl bg-brand-red text-xs font-bold uppercase tracking-wide text-white transition hover:bg-brand-red-dark"
           >
             Book
-          </a>
-          <a
+          </Link>
+          <Link
             href={venue.menuUrl}
-            target="_blank"
-            rel="noopener noreferrer"
             className="flex min-h-[44px] items-center justify-center rounded-xl border border-white/15 text-xs font-semibold transition hover:bg-white/5"
           >
             Menu
-          </a>
+          </Link>
           <Link
             href={`/locations/${venue.slug}`}
             className="flex min-h-[44px] items-center justify-center rounded-xl border border-white/15 text-xs font-semibold transition hover:bg-white/5"

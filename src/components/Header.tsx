@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 const links = [
+  { href: "/menu", label: "Menu" },
   { href: "/locations", label: "Locations" },
-  { href: "/#eat-play-watch", label: "Experience" },
-  { href: "/#events", label: "Events" },
+  { href: "/book", label: "Book" },
 ];
 
 export function Header() {
@@ -29,14 +29,12 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <a
-          href="https://passyunkavenue.com/"
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          href="/book"
           className="rounded-full bg-brand-red px-4 py-2 text-sm font-bold text-white shadow-md transition hover:bg-brand-red-dark hover:shadow-lg"
         >
           Book
-        </a>
+        </Link>
       </div>
     </header>
   );
