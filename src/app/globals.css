@@ -12,8 +12,49 @@
   }
 }
 
+@layer components {
+  .site-container {
+    @apply mx-auto w-full max-w-site px-4 sm:px-6;
+  }
+
+  .section-label {
+    @apply text-xs font-bold uppercase tracking-[0.2em] text-brand-red;
+  }
+
+  .snap-x-mandatory {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .snap-card {
+    scroll-snap-align: start;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-grid-bg {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
+
 @layer utilities {
   .pb-safe-nav {
     padding-bottom: 5.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .pb-safe-nav {
+      padding-bottom: 0;
+    }
   }
 }

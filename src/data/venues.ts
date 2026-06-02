@@ -1,3 +1,5 @@
+export type VenueAccent = "crimson" | "amber" | "violet" | "teal" | "orange";
+
 export type Venue = {
   slug: string;
   name: string;
@@ -8,6 +10,33 @@ export type Venue = {
   highlights: string[];
   bookUrl: string;
   menuUrl: string;
+  accent: VenueAccent;
+};
+
+export const venueAccentStyles: Record<
+  VenueAccent,
+  { gradient: string; chip: string }
+> = {
+  crimson: {
+    gradient: "from-brand-red-dark via-brand-red to-rose-900",
+    chip: "bg-brand-red/20 text-red-200",
+  },
+  amber: {
+    gradient: "from-amber-800 via-amber-600 to-yellow-900",
+    chip: "bg-amber-500/20 text-amber-100",
+  },
+  violet: {
+    gradient: "from-violet-950 via-purple-800 to-indigo-950",
+    chip: "bg-violet-500/20 text-violet-100",
+  },
+  teal: {
+    gradient: "from-teal-950 via-cyan-800 to-slate-900",
+    chip: "bg-cyan-500/20 text-cyan-100",
+  },
+  orange: {
+    gradient: "from-orange-950 via-orange-700 to-red-950",
+    chip: "bg-orange-500/20 text-orange-100",
+  },
 };
 
 export const venues: Venue[] = [
@@ -22,6 +51,7 @@ export const venues: Venue[] = [
     highlights: ["Live sports", "Bar games", "Cheesesteaks & wings"],
     bookUrl: "https://passyunkavenue.com/",
     menuUrl: "https://passyunkavenue.com/",
+    accent: "crimson",
   },
   {
     slug: "fitzrovia",
@@ -33,6 +63,7 @@ export const venues: Venue[] = [
     highlights: ["Philly-Italian menu", "Baseball on screen", "Neon dive-bar vibe"],
     bookUrl: "https://passyunkavenue.com/",
     menuUrl: "https://passyunkavenue.com/",
+    accent: "amber",
   },
   {
     slug: "waterloo",
@@ -44,6 +75,7 @@ export const venues: Venue[] = [
     highlights: ["Batting cages", "Projection sports", "Games room"],
     bookUrl: "https://passyunkavenue.com/",
     menuUrl: "https://passyunkavenue.com/",
+    accent: "violet",
   },
   {
     slug: "battersea",
@@ -55,6 +87,7 @@ export const venues: Venue[] = [
     highlights: ["Ambassador's Terrace", "Americana rock", "Embassy-adjacent"],
     bookUrl: "https://passyunkavenue.com/",
     menuUrl: "https://passyunkavenue.com/",
+    accent: "teal",
   },
   {
     slug: "passyunk-play",
@@ -66,6 +99,7 @@ export const venues: Venue[] = [
     highlights: ["Self-serve beer", "Batting cages", "Shuffleboard & pool"],
     bookUrl: "https://passyunkavenue.com/",
     menuUrl: "https://passyunkavenue.com/",
+    accent: "orange",
   },
 ];
 
@@ -93,18 +127,24 @@ export const pillars = [
     title: "Eat",
     description: "Cheesesteaks, wings, hoagies and the Citywide Special.",
     href: "#locations",
+    size: "large" as const,
+    icon: "🥪",
   },
   {
     id: "play",
     title: "Play",
     description: "Batting cages, shuffleboard, pool, darts and more.",
     href: "/locations",
+    size: "small" as const,
+    icon: "🎯",
   },
   {
     id: "watch",
     title: "Watch",
     description: "Big screens, cold beer and American sports in London.",
     href: "#locations",
+    size: "small" as const,
+    icon: "📺",
   },
 ];
 

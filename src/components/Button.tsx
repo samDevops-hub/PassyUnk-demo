@@ -12,9 +12,10 @@ const base =
   "inline-flex min-h-[44px] items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition-colors";
 
 const variants = {
-  primary: "bg-brand-red text-white hover:bg-brand-red-dark",
+  primary:
+    "bg-brand-red text-white shadow-md hover:bg-brand-red-dark hover:shadow-lg",
   secondary:
-    "border border-brand-cream/30 text-brand-cream hover:border-brand-cream hover:bg-white/5",
+    "border-2 border-brand-cream/25 text-brand-cream hover:border-brand-cream hover:bg-white/5",
 };
 
 export function Button({

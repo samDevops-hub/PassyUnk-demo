@@ -1,6 +1,6 @@
 import { Button } from "@/components/Button";
 import { Footer } from "@/components/Footer";
-import { getVenueBySlug, venues } from "@/data/venues";
+import { getVenueBySlug, venueAccentStyles, venues } from "@/data/venues";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -23,35 +23,45 @@ export default async function VenueDetailPage({ params }: Props) {
   const venue = getVenueBySlug(slug);
   if (!venue) notFound();
 
+  const accent = venueAccentStyles[venue.accent];
+
   return (
     <>
-      <section className="px-4 py-10 sm:py-14">
-        <div className="mx-auto max-w-3xl">
+      <section
+        className={`relative overflow-hidden bg-gradient-to-br ${accent.gradient} px-4 py-16 sm:py-24`}
+      >
+        <div className="site-container relative">
           <Link
             href="/locations"
-            className="text-sm text-brand-cream/60 hover:text-white"
+            className="text-sm font-medium text-white/70 hover:text-white"
           >
             ← All locations
           </Link>
           {venue.badge && (
-            <span className="mt-4 inline-block rounded-full bg-brand-neon px-3 py-1 text-xs font-bold uppercase text-white">
+            <span className="mt-6 inline-block rounded-md bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-ink">
               {venue.badge}
             </span>
           )}
-          <h1 className="mt-2 font-display text-5xl sm:text-6xl">{venue.name}</h1>
-          <p className="mt-2 text-xl text-brand-neon">{venue.tagline}</p>
-          <p className="mt-6 text-lg leading-relaxed text-brand-cream/90">
-            {venue.summary}
-          </p>
-          <p className="mt-4 text-sm text-brand-cream/60">
-            On a production site, this page would hold the full story, press quotes,
-            gallery, hours, and map — without repeating it on the homepage.
+          <h1 className="mt-3 font-display text-5xl leading-none text-white sm:text-6xl">
+            {venue.area}
+          </h1>
+          <p className="mt-2 text-xl font-medium text-white/90">{venue.tagline}</p>
+          <p className="mt-1 text-sm text-white/60">{venue.name}</p>
+        </div>
+      </section>
+
+      <section className="site-container -mt-8 relative z-10 pb-16">
+        <div className="rounded-3xl border border-white/10 bg-brand-charcoal p-6 shadow-lift sm:p-10">
+          <p className="text-lg leading-relaxed text-brand-cream/90">{venue.summary}</p>
+          <p className="mt-4 text-sm text-brand-cream/50">
+            Production pages add gallery, hours, map, and press quotes — kept off the
+            homepage so mobile guests book faster.
           </p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {venue.highlights.map((h) => (
               <li
                 key={h}
-                className="rounded-full bg-white/10 px-3 py-1.5 text-sm"
+                className={`rounded-lg px-3 py-1.5 text-sm font-medium ${accent.chip}`}
               >
                 {h}
               </li>

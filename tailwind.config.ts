@@ -13,9 +13,19 @@ const config: Config = {
           red: "#c41e3a",
           "red-dark": "#9a1830",
           cream: "#f5f0e8",
-          ink: "#1a1a1a",
-          neon: "#ff2d55",
+          "cream-dark": "#e8e0d4",
+          ink: "#121212",
+          charcoal: "#1e1e1e",
+          neon: "#ff3366",
+          gold: "#d4a012",
         },
+      },
+      maxWidth: {
+        site: "72rem",
+      },
+      boxShadow: {
+        card: "0 4px 24px rgba(0,0,0,0.25)",
+        lift: "0 12px 40px rgba(0,0,0,0.35)",
       },
       fontFamily: {
         display: [
